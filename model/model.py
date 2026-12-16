@@ -1,3 +1,5 @@
+import copy
+
 import networkx as nx
 
 from database.DAO import DAO
@@ -8,6 +10,10 @@ class Model:
         self._lista_geni = []
         self._dizionario_geni = {}
         self._grafo = None
+
+        self._gene_sorgente = None
+        self._percorso_massimo = None
+        self._costo_massimo = None
 
 
     # Legge i geni dal database, solo la prima volta
@@ -51,3 +57,24 @@ class Model:
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
         # TODO
+
+        G_filtrato = nx.Graph()
+
+        for a, b, w in self._grafo.edges(data="weight"):
+            if w > soglia:
+                G_filtrato.add_edge(a, b, weight=w)
+
+        self._percorso_massimo = []
+        self._costo_massimo = -1
+
+        parziale = [self._gene_sorgente]
+        self.ricorsione(parziale, gene_sorgente)
+
+        return self._percorso_massimo, self._costo_massimo
+
+    def ricorsione(self, parziale, gene_sorgente):
+        pass
+
+
+
+
